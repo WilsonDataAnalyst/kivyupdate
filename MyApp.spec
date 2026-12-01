@@ -2,11 +2,11 @@
 
 
 a = Analysis(
-    ['main.py'],
+    ['launcher.py'],
     pathex=[],
     binaries=[],
     datas=[],
-    hiddenimports=[],
+    hiddenimports=['updater'],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
