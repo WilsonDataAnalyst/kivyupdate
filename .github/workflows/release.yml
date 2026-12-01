@@ -1,0 +1,26 @@
+# Publishes a release automatically whenever you push a tag like v1.0.1
+name: Release app_code
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Package app_code (version.txt is set from the tag)
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "$VERSION" > app_code/version.txt
+          (cd app_code && zip -r ../app_code.zip . -x "__pycache__/*" "*.pyc")
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" app_code.zip --title "$GITHUB_REF_NAME" --generate-notes

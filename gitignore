@@ -1,0 +1,8 @@
+venv/
+build/
+dist/
+__pycache__/
+*.pyc
+update/
+app_code.old/
+*.log
