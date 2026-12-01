@@ -1,13 +1,12 @@
 # -*- mode: python ; coding: utf-8 -*-
-# Build with:  pyinstaller --clean MyApp.spec
-# Then copy the "app_code" folder and "update_config.json" into dist\MyApp\ (next to MyApp.exe)
+
 
 a = Analysis(
-    ['launcher.py'],
+    ['main.py'],
     pathex=[],
     binaries=[],
     datas=[],
-    hiddenimports=['updater'],
+    hiddenimports=[],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
@@ -26,8 +25,8 @@ exe = EXE(
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
-    upx=False,
-    console=False,        # set True while debugging
+    upx=True,
+    console=True,
     disable_windowed_traceback=False,
     argv_emulation=False,
     target_arch=None,
@@ -39,7 +38,7 @@ coll = COLLECT(
     a.binaries,
     a.datas,
     strip=False,
-    upx=False,
+    upx=True,
     upx_exclude=[],
     name='MyApp',
 )
