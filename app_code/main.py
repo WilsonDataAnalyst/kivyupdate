@@ -26,7 +26,7 @@ class MainLayout(BoxLayout):
     def __init__(self, **kwargs):
         super().__init__(orientation="vertical", padding=20, spacing=10, **kwargs)
         self.count = 0
-        self.label = Label(text="Clicks: 0", font_size=32)
+        self.label = Label(text="how do you love us: 0", font_size=32)
         button = Button(text="im happy to cretate this", size_hint=(1, 0.3),background_normal="", background_color=(0.13, 0.1, 0.73, 1),
                 color=(1, 1, 1, 1))
         button.bind(on_press=self.on_click)
