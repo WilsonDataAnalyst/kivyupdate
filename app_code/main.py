@@ -5,7 +5,8 @@ from kivy.clock import Clock
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.button import Button
 from kivy.uix.label import Label
-
+from kivy.uix.anchorlayout import AnchorLayout
+GREEN=(0.1,0.7,0.2,1)
 try:
     import updater  # provided by the .exe; absent when running main.py directly
 except ImportError:
@@ -32,6 +33,9 @@ class MainLayout(BoxLayout):
         button.bind(on_press=self.on_click)
         self.version = Label(text="Version " + read_version(), size_hint=(1, 0.08), font_size=14)
         self.notice = Label(text="", size_hint=(1, 0.08), font_size=14)
+        self.me=AnchorLayout(size_hint=(0.9,None),height=200)
+        self.me.add_widget(Label(text="it updated successfully",color=GREEN))
+        self.add_widget(self.me)
         self.add_widget(self.label)
         self.add_widget(button)
         self.add_widget(self.version)
